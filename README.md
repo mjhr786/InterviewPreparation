@@ -77,4 +77,4 @@ Later sections are question lists plus skeletons until ChatGPT fill: Section 2 A
 - Printed output in examples was compared with the `// comments` by the reviewers, not by an automated check (`check-code -- --run` prints it for manual comparison).
 - Answers target C# 12-14 / .NET 8-10. C# 15 (closed hierarchies etc.) is not covered.
 - No offline/PWA support yet, and no script yet that merges an exported edit file back into `content/`.
-- The JS bundle contains all answers (about 4 MB, 1.3 MB gzipped). Fine locally; split per section before hosting if load time matters.
+- Answers ship as one JS chunk per `content/<section>/` so Cloudflare Workers’ 25 MiB per-asset limit is not exceeded. The first load fetches every section in parallel, then the app is ready.

@@ -21,6 +21,17 @@ export default function App() {
     localStorage.setItem('theme', theme);
   }, [theme]);
 
+  if (!lib) {
+    return (
+      <div className="app">
+        <header className="topbar">
+          <span className="brand">Interview Prep</span>
+        </header>
+        <p className="boot">Loading questions…</p>
+      </div>
+    );
+  }
+
   return (
     <div className="app">
       <header className="topbar">
