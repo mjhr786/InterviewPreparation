@@ -1,0 +1,5 @@
+{
+  "id": "scope-identity-vs-identity",
+  "title": "SCOPE_IDENTITY() vs @@IDENTITY",
+  "order": 15
+}

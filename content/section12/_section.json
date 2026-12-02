@@ -1,0 +1,6 @@
+{
+  "id": "section12",
+  "title": "System Design",
+  "order": 12,
+  "description": "Interview framework, capacity estimates, caching, sharding, unique IDs, URL shortener, news feed, chat, video, ride sharing, search, payments, notifications, GenAI, Glassdoor company prompts, and design-round discipline."
+}

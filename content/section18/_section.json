@@ -1,0 +1,6 @@
+{
+  "id": "section18",
+  "title": "Git",
+  "order": 18,
+  "description": "Distributed versus centralized VCS, the three trees, merge versus rebase, reflog recovery, Git internals, branching strategies, hooks, submodules, LFS, Glassdoor company prompts, and when Git theatre is overkill."
+}

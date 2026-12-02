@@ -1,0 +1,5 @@
+{
+  "id": "outbox-idempotency-and-cdc",
+  "title": "Outbox, Idempotency, and CDC",
+  "order": 12
+}

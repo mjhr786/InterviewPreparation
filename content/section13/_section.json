@@ -1,0 +1,6 @@
+{
+  "id": "section13",
+  "title": "Clean Architecture",
+  "order": 13,
+  "description": "Dependency Rule, layers and use cases, ports and adapters, Onion and Hexagonal, MediatR and CQRS inside the core, DDD tactical patterns, vertical slices, .NET templates, architecture tests, Glassdoor company prompts, and when Clean Architecture is overkill."
+}

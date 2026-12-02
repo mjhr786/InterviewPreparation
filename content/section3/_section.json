@@ -1,0 +1,6 @@
+{
+  "id": "section3",
+  "title": "ASP.NET MVC",
+  "order": 3,
+  "description": "MVC architecture, life cycle, WebForms comparison, routing, filters, views, validation, Areas, caching, scaffolding, security, model binding, View Components, and Web API."
+}

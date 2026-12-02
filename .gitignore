@@ -1,0 +1,16 @@
+node_modules
+dist
+.codecheck
+*.local
+.venv/
+tools/gemini-agent/.venv/
+tools/gemini-agent/.user-data/
+tools/gemini-agent/.gem-identity
+tools/gemini-agent/logs/
+tools/gemini-agent/**/__pycache__/
+tools/gemini-agent/**/*.pyc
+tools/gemini-agent/.pytest_cache/
+content/**/*.tmp
+
+/Docs
+/.vs

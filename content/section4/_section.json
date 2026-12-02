@@ -1,0 +1,6 @@
+{
+  "id": "section4",
+  "title": "LINQ",
+  "order": 4,
+  "description": "LINQ to Objects, SQL and Entities, operators, joins, deferred execution, IEnumerable vs IQueryable, expression trees, EF translation, PLINQ, and performance."
+}
