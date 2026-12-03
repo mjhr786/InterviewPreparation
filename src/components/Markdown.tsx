@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
@@ -12,6 +13,20 @@ export function Markdown({ children }: { children: string }) {
     </div>
   );
 }
+
+/** Answer cards. Memoized so listen-mode highlighting can wrap DOM text without React wiping it. */
+export const AnswerSections = memo(function AnswerSections({ body }: { body: string }) {
+  return (
+    <>
+      {splitSections(body).map((s, i) => (
+        <details key={i} className={'card' + (s.title === 'Short answer' ? ' short' : '')} open>
+          {s.title && <summary>{s.title}</summary>}
+          <Markdown>{s.text}</Markdown>
+        </details>
+      ))}
+    </>
+  );
+});
 
 /** Splits an answer into its "## Heading" sections so they can be shown as cards. */
 export function splitSections(body: string): { title: string; text: string }[] {

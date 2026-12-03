@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Route, Routes, useLocation, useMatch, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { canonical, displayNumber, useLibrary, useSearch, type Library } from './lib/content';
 import { db, type Status } from './lib/db';
 import { Player } from './components/Player';
 import { Home } from './pages/Home';
 import { QuestionPage } from './pages/QuestionPage';
-import { EditorPage } from './pages/EditorPage';
 import { Bookmarks, BackupPage, SectionPage } from './pages/Misc';
 
 export default function App() {
@@ -39,7 +38,6 @@ export default function App() {
         <Link to="/" className="brand">Interview Prep</Link>
         <SearchBox lib={lib} />
         <NavLink to="/bookmarks" className="toplink" title="Bookmarks">★</NavLink>
-        <NavLink to="/new" className="toplink" title="Add question">＋</NavLink>
         <NavLink to="/backup" className="toplink" title="Backup / restore">⇅</NavLink>
         <button onClick={() => setTheme(t => (t === 'dark' ? 'light' : t === 'light' ? 'auto' : 'dark'))} title={`Theme: ${theme}`}>
           {theme === 'dark' ? '🌙' : theme === 'light' ? '☀' : '◐'}
@@ -53,8 +51,6 @@ export default function App() {
             <Route path="/" element={<Home lib={lib} />} />
             <Route path="/s/:sectionId" element={<SectionPage lib={lib} />} />
             <Route path="/s/:sectionId/q/:qid" element={<QuestionPage lib={lib} />} />
-            <Route path="/edit/:qid" element={<EditorPage lib={lib} />} />
-            <Route path="/new" element={<EditorPage lib={lib} />} />
             <Route path="/bookmarks" element={<Bookmarks lib={lib} />} />
             <Route path="/backup" element={<BackupPage />} />
             <Route path="*" element={<p>Not found. <Link to="/">Home</Link></p>} />
@@ -72,21 +68,29 @@ function Sidebar({ lib }: { lib: Library }) {
   const progress = useLiveQuery(() => db.progress.toArray(), []) ?? [];
   const pmap = useMemo(() => new Map(progress.map(p => [p.id, p])), [progress]);
   const loc = useLocation();
-  const currentId = decodeURIComponent(loc.pathname.split('/q/')[1] ?? '');
-  const current = lib.byId.get(currentId);
-  const routeSectionId = loc.pathname.match(/^\/s\/([^/]+)/)?.[1];
+  const qMatch = useMatch('/s/:sectionId/q/:qid');
+  const currentId = qMatch?.params.qid ? decodeURIComponent(qMatch.params.qid) : '';
+  const routeSectionId = qMatch?.params.sectionId ?? loc.pathname.match(/^\/s\/([^/]+)/)?.[1];
   const [open, setOpen] = useState<Record<string, boolean>>({});
   useEffect(() => {
     setOpen(o => {
       const next = { ...o };
       if (routeSectionId) next[routeSectionId] = true;
-      if (current) {
-        next[current.sectionId] = true;
-        next[`${current.sectionId}/${current.topicId}`] = true;
+      if (!currentId) return next;
+      for (const s of lib.sections) {
+        for (const t of s.topics) {
+          if (t.questions.some(q => q.id === currentId)) {
+            next[s.id] = true;
+            next[`${s.id}/${t.id}`] = true;
+          }
+        }
       }
       return next;
     });
-  }, [current, routeSectionId]);
+  }, [currentId, routeSectionId, lib]);
+  useEffect(() => {
+    document.querySelector('.nav-questions a.active')?.scrollIntoView({ block: 'nearest' });
+  }, [currentId]);
 
   return (
     <nav>
@@ -94,12 +98,14 @@ function Sidebar({ lib }: { lib: Library }) {
         const qs = s.topics.flatMap(t => t.questions);
         const done = qs.filter(q => pmap.get(canonical(lib, q).id)?.status === 'confident').length;
         const sectionOpen = !!open[s.id];
+        const sectionActive = routeSectionId === s.id;
         return (
           <div key={s.id} className="nav-section">
             <button
-              className="nav-section-title"
+              className={'nav-section-title' + (sectionActive ? ' active' : '')}
               onClick={() => setOpen(o => ({ ...o, [s.id]: !o[s.id] }))}
               aria-expanded={sectionOpen}
+              aria-current={sectionActive ? 'true' : undefined}
             >
               <span>{sectionOpen ? '▾' : '▸'} {s.title}</span>
               <small>{done}/{qs.length}</small>
@@ -107,9 +113,15 @@ function Sidebar({ lib }: { lib: Library }) {
             {sectionOpen && s.topics.map(t => {
               const key = `${s.id}/${t.id}`;
               const topicDone = t.questions.filter(q => pmap.get(canonical(lib, q).id)?.status === 'confident').length;
+              const topicActive = t.questions.some(q => q.id === currentId);
               return (
-                <div key={key}>
-                  <button className="nav-topic" onClick={() => setOpen(o => ({ ...o, [key]: !o[key] }))} aria-expanded={!!open[key]}>
+                <div key={key} className={'nav-topic-group' + (topicActive ? ' current' : '')}>
+                  <button
+                    className={'nav-topic' + (topicActive ? ' active' : '')}
+                    onClick={() => setOpen(o => ({ ...o, [key]: !o[key] }))}
+                    aria-expanded={!!open[key]}
+                    aria-current={topicActive ? 'true' : undefined}
+                  >
                     <span>{open[key] ? '▾' : '▸'} {t.title.replace(/ in C#$/, '')}</span>
                     <small>{topicDone}/{t.questions.length}</small>
                   </button>
@@ -120,7 +132,7 @@ function Sidebar({ lib }: { lib: Library }) {
                         const st = pmap.get(c.id)?.status ?? 'new';
                         return (
                           <li key={q.id}>
-                            <NavLink to={`/s/${s.id}/q/${q.id}`} className={q.id === currentId ? 'active' : ''} title={q.title}>
+                            <NavLink to={`/s/${s.id}/q/${q.id}`} title={q.title}>
                               <i className={'dot ' + DOT[st]} />
                               <b>{displayNumber(q)}</b> <span>{q.title}</span>
                               {q.aliasOf && <em title="Same answer as another question">↪</em>}
