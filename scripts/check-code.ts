@@ -28,7 +28,7 @@ const snips: Snip[] = [];
 for (const q of loadAll()) {
   if (q.aliasOf || (only.size && !only.has(q.number))) continue;
   const sectionId = path.relative(path.join(root, 'content'), q.file).split(path.sep)[0];
-  if (codeLangFor(sectionId) !== 'csharp') continue; // SQL uses ```sql; Angular uses ```typescript; Docker uses ```dockerfile; Git uses ```bash
+  if (codeLangFor(sectionId) !== 'csharp') continue; // SQL uses ```sql; Angular and React use ```typescript; Docker uses ```dockerfile; Git uses ```bash
   const re = /```csharp([^\n]*)\n([\s\S]*?)```/g;
   let m: RegExpExecArray | null, i = 0;
   while ((m = re.exec(q.body))) {

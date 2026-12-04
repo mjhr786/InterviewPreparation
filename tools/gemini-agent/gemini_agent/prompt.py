@@ -28,6 +28,7 @@ Output contract (wins over the mentor role if they conflict):
 - In ## Detailed explanation, use ### subheadings as needed. Do not emit the mentor's 1-10 thinking list as numbered body sections.
 - Stay on THIS question. Sibling questions in this topic will be filled separately. Do not expand into them.
 - Stop after ## Key takeaways.
+- The answers should be human readable and easily understandable.
 
 THIS QUESTION (the only one to answer):
 Section: {section_title} ({section_id})
@@ -68,6 +69,21 @@ def example_language_contract(section_id: str) -> str:
             "- The CONTENT GUIDE csharp compilation rules apply to C# sections. For this section they yield to ```sql."
         )
     if lang == "typescript":
+        if section_id == "section20":
+            return (
+                "- Include a real React code example in ```typescript. Write function components,\n"
+                "  hooks, and JSX. Do not answer with C#, Angular, or TypeScript that is not React.\n"
+                "  If an example would be fake, set tag `no-code` and still include a short ## Example\n"
+                "  in prose.\n"
+                "- This section is React. Use ```typescript fences for function components, hooks,\n"
+                "  React Router, and ASP.NET Core client integration. Write JSX inside those typescript\n"
+                "  fences. Companion ```html and ```json fences are fine. Do not use ```csharp,\n"
+                "  `public class Program`, or any C# unless the question is specifically about the\n"
+                "  .NET host; the required example language is typescript. ## Example must contain\n"
+                "  React code unless tagged `no-code`.\n"
+                "- Ignore the mentor skill's .NET/C# example defaults for this section. Examples are React.\n"
+                "- The CONTENT GUIDE csharp compilation rules apply to C# sections. For this section they yield to ```typescript."
+            )
         return (
             "- Prefer a real ```typescript Angular example. If an example would be fake, set tag `no-code`\n"
             "  and still include a short ## Example in prose.\n"

@@ -1,0 +1,6 @@
+{
+  "id": "section20",
+  "title": "React",
+  "order": 20,
+  "description": "React 19 hooks and rendering, the Compiler, Server Components, Actions, React Router, TanStack Query, testing, accessibility, and React plus ASP.NET Core hosting, CORS, JWT/BFF auth, and SignalR."
+}

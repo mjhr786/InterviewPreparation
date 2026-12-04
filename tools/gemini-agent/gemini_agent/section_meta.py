@@ -120,6 +120,12 @@ SECTION_META: dict[str, dict] = {
         "order": 18,
         "description": "Distributed versus centralized VCS, the three trees, merge versus rebase, reflog recovery, Git internals, branching strategies, hooks, submodules, LFS, Glassdoor company prompts, and when Git theatre is overkill.",
     },
+    "section20": {
+        "id": "section20",
+        "title": "React",
+        "order": 20,
+        "description": "React 19 hooks and rendering, the Compiler, Server Components, Actions, React Router, TanStack Query, testing, accessibility, and React plus ASP.NET Core hosting, CORS, JWT/BFF auth, and SignalR.",
+    },
 }
 
 

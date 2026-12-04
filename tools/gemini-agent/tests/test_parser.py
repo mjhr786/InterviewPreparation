@@ -592,6 +592,46 @@ SECTION18_SLUGS = [
 ]
 
 
+SECTION20_SLUGS = [
+    "react-fundamentals",
+    "jsx-elements-and-the-rendering-model",
+    "components-and-composition",
+    "props-state-and-data-flow",
+    "lists-keys-and-reconciliation",
+    "events-forms-and-controlled-inputs",
+    "hooks-fundamentals",
+    "useeffect-in-depth",
+    "advanced-hooks",
+    "custom-hooks",
+    "context-and-sharing-state",
+    "refs-dom-and-imperative-handles",
+    "class-components-and-legacy-apis",
+    "fiber-concurrent-rendering-and-transitions",
+    "performance-and-memoization",
+    "react-19-actions-and-the-compiler",
+    "server-components-and-the-client-boundary",
+    "suspense-streaming-and-hydration",
+    "routing-with-react-router",
+    "state-management",
+    "data-fetching-and-caching",
+    "forms-at-scale-and-validation",
+    "typescript-with-react",
+    "testing-react-applications",
+    "accessibility",
+    "security-in-react-apps",
+    "styling-design-systems-and-i18n",
+    "error-handling-observability-and-debugging",
+    "react-with-asp-net-core",
+    "authentication-with-net-apis",
+    "signalr-real-time-and-file-uploads",
+    "architecture-and-feature-design",
+    "next-js-ssr-and-hosting",
+    "production-scenarios",
+    "live-coding-and-debugging-scenarios",
+    "anti-patterns-migration-and-senior-judgment",
+]
+
+
 SECTION3_SLUGS = [
     "mvc-introduction",
     "mvc-life-cycle",
@@ -1899,4 +1939,36 @@ def test_section18_counts_headings_and_topics():
     assert by_n[304].topic_id == "more-production-drills-and-anti-patterns"
     assert by_n[304].title == (
         "If you could delete one cargo-cult Git habit from a team that still uses assume-unchanged for secrets and never bisects a regression, what would you delete first and why?"
+    )
+
+
+def test_section20_counts_headings_and_topics():
+    parsed = parse_docs(_docs("section20.md"), "section20")
+    assert parsed.warnings == []
+    assert len(parsed.topics) == 36
+    assert len(parsed.questions) == 304
+    assert [t[0] for t in parsed.topics] == SECTION20_SLUGS
+    by_n = {q.number: q for q in parsed.questions}
+    assert by_n[1].id == "s20-q001"
+    assert by_n[1].topic_id == "react-fundamentals"
+    assert by_n[1].title == (
+        "What is React, and what problem does it solve compared with direct DOM manipulation?"
+    )
+    assert by_n[8].title == (
+        "What did React 18's createRoot and concurrent rendering change, and what did React 19 add on top?"
+    )
+    assert by_n[9].topic_id == "jsx-elements-and-the-rendering-model"
+    assert by_n[49].topic_id == "hooks-fundamentals"
+    assert by_n[121].topic_id == "react-19-actions-and-the-compiler"
+    assert by_n[129].topic_id == "server-components-and-the-client-boundary"
+    assert by_n[225].topic_id == "react-with-asp-net-core"
+    assert by_n[225].title == (
+        "How do you host a React SPA with an ASP.NET Core API, and when do you use MapFallbackToFile?"
+    )
+    assert by_n[235].topic_id == "authentication-with-net-apis"
+    assert by_n[245].topic_id == "signalr-real-time-and-file-uploads"
+    assert by_n[285].topic_id == "live-coding-and-debugging-scenarios"
+    assert by_n[304].topic_id == "anti-patterns-migration-and-senior-judgment"
+    assert by_n[304].title == (
+        "What questions would you ask as the candidate in a senior React plus .NET fullstack interview?"
     )

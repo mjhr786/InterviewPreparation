@@ -154,6 +154,32 @@ def test_section18_envelope_asks_for_bash_git_not_csharp_program():
     assert "Question 1:" in env
 
 
+def test_section20_envelope_asks_for_typescript_react_not_csharp_program():
+    root = repo_root()
+    rules = prompt.writing_rules(prompt.load_content_guide(root))
+    persona = prompt.mentor_role(prompt.load_mentor_skill(root))
+    env = prompt.envelope(
+        section_title="React",
+        section_id="section20",
+        topic_title="React fundamentals",
+        number=1,
+        title="What is React, and what problem does it solve compared with direct DOM manipulation?",
+        rules=rules,
+        persona=persona,
+        wrap=False,
+    )
+    assert "```typescript" in env
+    assert "This section is React" in env
+    assert "This section is Angular" not in env
+    assert "Include a real React code example" in env
+    assert "Write JSX" in env
+    assert "## Example must contain" in env
+    assert "Every answer must include at least one React code example" in env
+    assert "Do not use ```csharp" in env
+    assert "Prefer a real ```csharp example" not in env
+    assert "Question 1:" in env
+
+
 def test_section8_envelope_asks_for_typescript_not_csharp_program():
     root = repo_root()
     rules = prompt.writing_rules(prompt.load_content_guide(root))
@@ -212,6 +238,7 @@ def test_envelope_inlines_mentor_role():
     assert "Do not emit the mentor's 1-10 thinking list" in env
     assert "Sibling questions in this topic will be filled separately" in env
     assert "Stop after ## Key takeaways" in env
+    assert "The answers should be human readable and easily understandable." in env
     assert "Re-emit the FULL document" in repair
 
 

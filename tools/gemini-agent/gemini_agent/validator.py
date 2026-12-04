@@ -10,7 +10,7 @@ import re
 #   plus /^## Example/m, ```{codeLangFor(section)} unless tags includes 'no-code',
 #   follow-ups via sectionText(body, 'Follow-up questions') split /^### /m.
 #   codeLangFor: default csharp; section5 sql; section8 typescript;
-#   section15 dockerfile; section18 bash.
+#   section15 dockerfile; section18 bash; section20 typescript.
 #   Keep in sync with src/lib/codeLang.ts.
 
 DEFAULT_CODE_LANG = "csharp"
@@ -19,13 +19,14 @@ SECTION_CODE_LANG = {
     "section8": "typescript",
     "section15": "dockerfile",
     "section18": "bash",
+    "section20": "typescript",
 }
 
 
 def code_lang_for(section_id: str | None = None) -> str:
     """Example-fence language for a section.
 
-    Default csharp; SQL Server is sql; Angular is typescript;
+    Default csharp; SQL Server is sql; Angular and React are typescript;
     Docker is dockerfile; Git is bash.
     """
     if not section_id:

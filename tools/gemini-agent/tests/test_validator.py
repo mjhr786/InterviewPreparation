@@ -108,6 +108,22 @@ def test_section8_requires_typescript_fence_not_csharp():
     assert validate_body(csharp_only, [], section_id="section2") == []
 
 
+def test_section20_requires_typescript_fence_not_csharp():
+    body = (
+        "## Short answer\n\nx\n\n## Detailed explanation\n\ny\n\n"
+        "## Example\n\n```typescript\nexport function Hello() {\n  return <p>Hello</p>;\n}\n```\n\n## Pitfalls\n\nz\n\n"
+        "## Follow-up questions\n\n### Q: One?\n" + ("a" * 40) + "\n\n"
+        "### Q: Two?\n" + ("b" * 40) + "\n\n### Q: Three?\n" + ("c" * 40) + "\n\n"
+        "## Key takeaways\n\n- one\n"
+    )
+    assert code_lang_for("section20") == "typescript"
+    assert validate_body(body, [], section_id="section20") == []
+    csharp_only = body.replace("```typescript", "```csharp")
+    errors = validate_body(csharp_only, [], section_id="section20")
+    assert any("typescript" in e for e in errors)
+    assert not any("csharp" in e for e in errors)
+
+
 def test_writer_refuses_todo_plus_body(tmp_path):
     import pytest
 

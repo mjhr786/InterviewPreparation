@@ -317,6 +317,17 @@ def test_section18_meta_is_known():
     assert can_write_section_json(meta)
 
 
+def test_section20_meta_is_known():
+    meta = resolve_meta("section20")
+    assert meta["id"] == "section20"
+    assert meta["title"] == "React"
+    assert meta["order"] == 20
+    assert "React 19 hooks" in meta["description"]
+    assert "Server Components" in meta["description"]
+    assert "SignalR" in meta["description"]
+    assert can_write_section_json(meta)
+
+
 def test_unknown_section_auto_maps_from_id_and_topics():
     meta = resolve_meta(
         "section19",
