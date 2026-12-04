@@ -16,7 +16,16 @@ export interface QuestionMeta {
 export interface Question extends QuestionMeta {
   sectionId: string;
   topicId: string;
-  body: string;          // markdown answer ('' for aliases / todo)
+  body: string;          // markdown answer ('' until the section chunk loads, or for aliases / todo)
+  hasBody: boolean;      // shipped answer exists; body may still be loading
+}
+
+/** Metadata shipped in virtual:content-index (no answer body). */
+export interface IndexQuestion extends QuestionMeta {
+  sectionId: string;
+  topicId: string;
+  hasBody: boolean;
+  excerpt: string;
 }
 
 export interface Topic { id: string; title: string; order: number; }

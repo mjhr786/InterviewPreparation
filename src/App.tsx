@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useMatch, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { canonical, displayNumber, useLibrary, useSearch, type Library } from './lib/content';
+import { canonical, displayNumber, ensureSectionBodies, useLibrary, useSearch, type Library } from './lib/content';
 import { db, type Status } from './lib/db';
 import { Player } from './components/Player';
 import { Home } from './pages/Home';
-import { QuestionPage } from './pages/QuestionPage';
 import { Bookmarks, BackupPage, SectionPage } from './pages/Misc';
+
+const QuestionPage = lazy(() => import('./pages/QuestionPage').then(m => ({ default: m.QuestionPage })));
 
 export default function App() {
   const lib = useLibrary();
@@ -47,14 +48,16 @@ export default function App() {
         <aside className={'sidebar' + (navOpen ? ' open' : '')}><Sidebar lib={lib} /></aside>
         {navOpen && <div className="scrim" onClick={() => setNavOpen(false)} />}
         <main className="main">
-          <Routes>
-            <Route path="/" element={<Home lib={lib} />} />
-            <Route path="/s/:sectionId" element={<SectionPage lib={lib} />} />
-            <Route path="/s/:sectionId/q/:qid" element={<QuestionPage lib={lib} />} />
-            <Route path="/bookmarks" element={<Bookmarks lib={lib} />} />
-            <Route path="/backup" element={<BackupPage />} />
-            <Route path="*" element={<p>Not found. <Link to="/">Home</Link></p>} />
-          </Routes>
+          <Suspense fallback={<p className="boot">Loading…</p>}>
+            <Routes>
+              <Route path="/" element={<Home lib={lib} />} />
+              <Route path="/s/:sectionId" element={<SectionPage lib={lib} />} />
+              <Route path="/s/:sectionId/q/:qid" element={<QuestionPage lib={lib} />} />
+              <Route path="/bookmarks" element={<Bookmarks lib={lib} />} />
+              <Route path="/backup" element={<BackupPage />} />
+              <Route path="*" element={<p>Not found. <Link to="/">Home</Link></p>} />
+            </Routes>
+          </Suspense>
         </main>
       </div>
       <Player />
@@ -89,6 +92,12 @@ function Sidebar({ lib }: { lib: Library }) {
     });
   }, [currentId, routeSectionId, lib]);
   useEffect(() => {
+    if (routeSectionId) void ensureSectionBodies(routeSectionId);
+  }, [routeSectionId]);
+  useEffect(() => {
+    void import('./pages/QuestionPage');
+  }, []);
+  useEffect(() => {
     document.querySelector('.nav-questions a.active')?.scrollIntoView({ block: 'nearest' });
   }, [currentId]);
 
@@ -103,7 +112,10 @@ function Sidebar({ lib }: { lib: Library }) {
           <div key={s.id} className="nav-section">
             <button
               className={'nav-section-title' + (sectionActive ? ' active' : '')}
-              onClick={() => setOpen(o => ({ ...o, [s.id]: !o[s.id] }))}
+              onClick={() => {
+                if (!sectionOpen) void ensureSectionBodies(s.id);
+                setOpen(o => ({ ...o, [s.id]: !o[s.id] }));
+              }}
               aria-expanded={sectionOpen}
               aria-current={sectionActive ? 'true' : undefined}
             >
@@ -136,7 +148,7 @@ function Sidebar({ lib }: { lib: Library }) {
                               <i className={'dot ' + DOT[st]} />
                               <b>{displayNumber(q)}</b> <span>{q.title}</span>
                               {q.aliasOf && <em title="Same answer as another question">↪</em>}
-                              {!c.body && !q.aliasOf && <em title="Answer not written yet">…</em>}
+                              {!c.hasBody && !c.body && !q.aliasOf && <em title="Answer not written yet">…</em>}
                             </NavLink>
                           </li>
                         );

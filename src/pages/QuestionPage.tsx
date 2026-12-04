@@ -1,7 +1,7 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { canonical, displayNumber, type Library } from '../lib/content';
+import { canonical, displayNumber, ensureSectionBodies, type Library } from '../lib/content';
 import { db, kvGet, kvSet, recordView, setStatus, toggleBookmark, type Status } from '../lib/db';
 import { AnswerSections } from '../components/Markdown';
 import { toSpokenChunks } from '../lib/spoken';
@@ -25,10 +25,16 @@ export function QuestionPage({ lib }: { lib: Library }) {
   const idx = list.findIndex(x => x.id === qid);
   const prev = idx > 0 ? list[idx - 1] : undefined;
   const next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : undefined;
-  const chunks = useMemo(() => (q && c ? toSpokenChunks(`${displayNumber(q)}. ${q.title}`, c.body) : []), [q, c]);
-  const hasAnswer = !!c?.body;
+  const chunks = useMemo(() => (q && c?.body ? toSpokenChunks(`${displayNumber(q)}. ${q.title}`, c.body) : []), [q, c]);
+  const hasAnswer = !!(c?.body);
+  const answerPending = !!(c && !c.body && c.hasBody);
   const listenRootRef = useRef<HTMLDivElement>(null);
   const isThis = !!(q && sp.qid === q.id);
+
+  useEffect(() => {
+    if (q) void ensureSectionBodies(q.sectionId);
+    if (c && c.sectionId !== q?.sectionId) void ensureSectionBodies(c.sectionId);
+  }, [q?.sectionId, c?.sectionId]);
 
   // resume pointer + view count
   useEffect(() => {
@@ -42,13 +48,19 @@ export function QuestionPage({ lib }: { lib: Library }) {
     if (!q) return;
     play(q.id, `${displayNumber(q)} ${q.title}`, chunks, from, () => {
       if (localStorage.getItem('tts.autoNext') !== '1') return;
-      const n = list.slice(idx + 1).find(x => canonical(lib, x).body);
+      const n = list.slice(idx + 1).find(x => {
+        const can = canonical(lib, x);
+        return can.body || can.hasBody;
+      });
       if (n) { sessionStorage.setItem('autoplay', n.id); nav(`/s/${sectionId}/q/${n.id}`); }
     });
   };
   useEffect(() => {
-    if (q && sessionStorage.getItem('autoplay') === q.id) { sessionStorage.removeItem('autoplay'); startListening(0); }
-  }, [q?.id]);
+    if (q && c?.body && sessionStorage.getItem('autoplay') === q.id) {
+      sessionStorage.removeItem('autoplay');
+      startListening(0);
+    }
+  }, [q?.id, c?.body]);
 
   // keyboard shortcuts
   useEffect(() => {
@@ -115,6 +127,8 @@ export function QuestionPage({ lib }: { lib: Library }) {
         )}
         {hasAnswer ? (
           <AnswerSections body={c.body} />
+        ) : answerPending ? (
+          <p className="hint">Loading answer…</p>
         ) : (
           <div className="notice">The answer for this question hasn't been written yet.</div>
         )}

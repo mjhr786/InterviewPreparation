@@ -22,7 +22,7 @@ export function Home({ lib }: { lib: Library }) {
       <div className="cards">
         {lib.sections.map(s => {
           const qs = (lib.flat.get(s.id) ?? []).filter(q => !q.aliasOf);
-          const answered = qs.filter(q => q.body).length;
+          const answered = qs.filter(q => q.hasBody || q.body).length;
           const conf = qs.filter(q => pmap.get(canonical(lib, q).id)?.status === 'confident').length;
           return (
             <Link key={s.id} to={`/s/${s.id}`} className="section-card">
