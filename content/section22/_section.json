@@ -1,0 +1,6 @@
+{
+  "id": "section22",
+  "title": ".NET Web API",
+  "order": 4,
+  "description": ".NET Web API for senior fullstack interviews: REST and HTTP, Kestrel, middleware, controllers versus Minimal APIs, OpenAPI, JWT and policies, CORS, rate limiting, IExceptionHandler, HybridCache, HttpClient resilience, testing, Glassdoor prompts, and .NET 10/11 changes."
+}

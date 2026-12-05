@@ -1,6 +1,6 @@
 {
   "id": "section14",
   "title": "Domain-Driven Design",
-  "order": 14,
+  "order": 12,
   "description": "Ubiquitous language, bounded contexts, context mapping, aggregates, value objects, domain events, event storming, CQRS and event sourcing inside a context, process managers, Glassdoor company prompts, and when DDD is overkill."
 }

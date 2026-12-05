@@ -1,6 +1,6 @@
 {
   "id": "section9",
   "title": "Microservices",
-  "order": 9,
+  "order": 13,
   "description": "Service boundaries, database per service, API gateways, sagas, the transactional outbox, Kafka internals and Schema Registry, Debezium, circuit breakers, Kubernetes probes, contract testing, and production failure drills."
 }

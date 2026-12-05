@@ -1,6 +1,6 @@
 {
   "id": "section17",
   "title": "Scenario-Based Interviews",
-  "order": 17,
+  "order": 21,
   "description": "Production incident command, latency and timeouts, memory leaks, thread-pool starvation, HttpClient exhaustion, cache stampedes, EF and SQL failure drills, Glassdoor company prompts, and when scenario theatre is overkill."
 }

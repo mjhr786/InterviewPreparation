@@ -1,6 +1,6 @@
 {
   "id": "section6",
   "title": "Design Patterns",
-  "order": 6,
+  "order": 10,
   "description": "GoF creational, structural, and behavioral patterns, .NET BCL mappings, Singleton versus DI, CQRS, and pattern discipline."
 }

@@ -1,6 +1,6 @@
 {
   "id": "section10",
   "title": "Microservices Design Patterns",
-  "order": 10,
+  "order": 14,
   "description": "Named microservices design patterns from Richardson and Azure Architecture Center: decompose by capability, anti-corruption layer, backends for frontends, bulkhead, circuit breaker, strangler fig, claim check, Try-Confirm-Cancel, and pattern-selection interviews."
 }

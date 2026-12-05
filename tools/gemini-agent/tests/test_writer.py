@@ -145,7 +145,7 @@ def test_section2_meta_is_known():
     meta = resolve_meta("section2")
     assert meta["id"] == "section2"
     assert meta["title"] == "ASP.NET Core"
-    assert meta["order"] == 2
+    assert meta["order"] == 3
     assert "Minimal APIs" in meta["description"]
     assert can_write_section_json(meta)
 
@@ -154,7 +154,7 @@ def test_section3_meta_is_known():
     meta = resolve_meta("section3")
     assert meta["id"] == "section3"
     assert meta["title"] == "ASP.NET MVC"
-    assert meta["order"] == 3
+    assert meta["order"] == 5
     assert "MVC architecture" in meta["description"]
     assert "Web API" in meta["description"]
     assert can_write_section_json(meta)
@@ -164,7 +164,7 @@ def test_section4_meta_is_known():
     meta = resolve_meta("section4")
     assert meta["id"] == "section4"
     assert meta["title"] == "LINQ"
-    assert meta["order"] == 4
+    assert meta["order"] == 2
     assert "IEnumerable vs IQueryable" in meta["description"]
     assert can_write_section_json(meta)
 
@@ -173,7 +173,7 @@ def test_section5_meta_is_known():
     meta = resolve_meta("section5")
     assert meta["id"] == "section5"
     assert meta["title"] == "SQL Server"
-    assert meta["order"] == 5
+    assert meta["order"] == 6
     assert "indexes" in meta["description"]
     assert can_write_section_json(meta)
 
@@ -182,7 +182,7 @@ def test_section6_meta_is_known():
     meta = resolve_meta("section6")
     assert meta["id"] == "section6"
     assert meta["title"] == "Design Patterns"
-    assert meta["order"] == 6
+    assert meta["order"] == 10
     assert "GoF" in meta["description"]
     assert can_write_section_json(meta)
 
@@ -191,7 +191,7 @@ def test_section7_meta_is_known():
     meta = resolve_meta("section7")
     assert meta["id"] == "section7"
     assert meta["title"] == "Performance"
-    assert meta["order"] == 7
+    assert meta["order"] == 16
     assert "profiling" in meta["description"]
     assert can_write_section_json(meta)
 
@@ -200,7 +200,7 @@ def test_section8_meta_is_known():
     meta = resolve_meta("section8")
     assert meta["id"] == "section8"
     assert meta["title"] == "Angular"
-    assert meta["order"] == 8
+    assert meta["order"] == 9
     assert "signals" in meta["description"]
     assert "ControlValueAccessor" in meta["description"]
     assert can_write_section_json(meta)
@@ -210,7 +210,7 @@ def test_section9_meta_is_known():
     meta = resolve_meta("section9")
     assert meta["id"] == "section9"
     assert meta["title"] == "Microservices"
-    assert meta["order"] == 9
+    assert meta["order"] == 13
     assert "sagas" in meta["description"]
     assert "transactional outbox" in meta["description"]
     assert "Debezium" in meta["description"]
@@ -221,7 +221,7 @@ def test_section10_meta_is_known():
     meta = resolve_meta("section10")
     assert meta["id"] == "section10"
     assert meta["title"] == "Microservices Design Patterns"
-    assert meta["order"] == 10
+    assert meta["order"] == 14
     assert "claim check" in meta["description"]
     assert "Try-Confirm-Cancel" in meta["description"]
     assert "anti-corruption layer" in meta["description"]
@@ -233,7 +233,7 @@ def test_section11_meta_is_known():
     meta = resolve_meta("section11")
     assert meta["id"] == "section11"
     assert meta["title"] == "Entity Framework"
-    assert meta["order"] == 11
+    assert meta["order"] == 7
     assert "change tracking" in meta["description"]
     assert "migrations" in meta["description"]
     assert "concurrency" in meta["description"]
@@ -244,7 +244,7 @@ def test_section12_meta_is_known():
     meta = resolve_meta("section12")
     assert meta["id"] == "section12"
     assert meta["title"] == "System Design"
-    assert meta["order"] == 12
+    assert meta["order"] == 15
     assert "URL shortener" in meta["description"]
     assert "news feed" in meta["description"]
     assert "GenAI" in meta["description"]
@@ -255,7 +255,7 @@ def test_section13_meta_is_known():
     meta = resolve_meta("section13")
     assert meta["id"] == "section13"
     assert meta["title"] == "Clean Architecture"
-    assert meta["order"] == 13
+    assert meta["order"] == 11
     assert "Dependency Rule" in meta["description"]
     assert "vertical slices" in meta["description"]
     assert "MediatR" in meta["description"]
@@ -266,7 +266,7 @@ def test_section14_meta_is_known():
     meta = resolve_meta("section14")
     assert meta["id"] == "section14"
     assert meta["title"] == "Domain-Driven Design"
-    assert meta["order"] == 14
+    assert meta["order"] == 12
     assert "bounded contexts" in meta["description"]
     assert "aggregates" in meta["description"]
     assert "event storming" in meta["description"]
@@ -277,7 +277,7 @@ def test_section15_meta_is_known():
     meta = resolve_meta("section15")
     assert meta["id"] == "section15"
     assert meta["title"] == "Docker and Containerization"
-    assert meta["order"] == 15
+    assert meta["order"] == 19
     assert "Images versus containers" in meta["description"]
     assert "multi-stage builds" in meta["description"]
     assert "BuildKit" in meta["description"]
@@ -288,7 +288,7 @@ def test_section16_meta_is_known():
     meta = resolve_meta("section16")
     assert meta["id"] == "section16"
     assert meta["title"] == "Unit and Integration Testing"
-    assert meta["order"] == 16
+    assert meta["order"] == 17
     assert "Unit versus integration tests" in meta["description"]
     assert "xUnit" in meta["description"]
     assert "WebApplicationFactory" in meta["description"]
@@ -299,7 +299,7 @@ def test_section17_meta_is_known():
     meta = resolve_meta("section17")
     assert meta["id"] == "section17"
     assert meta["title"] == "Scenario-Based Interviews"
-    assert meta["order"] == 17
+    assert meta["order"] == 21
     assert "Production incident command" in meta["description"]
     assert "thread-pool starvation" in meta["description"]
     assert "cache stampedes" in meta["description"]
@@ -321,10 +321,32 @@ def test_section20_meta_is_known():
     meta = resolve_meta("section20")
     assert meta["id"] == "section20"
     assert meta["title"] == "React"
-    assert meta["order"] == 20
+    assert meta["order"] == 8
     assert "React 19 hooks" in meta["description"]
     assert "Server Components" in meta["description"]
     assert "SignalR" in meta["description"]
+    assert can_write_section_json(meta)
+
+
+def test_section21_meta_is_known():
+    meta = resolve_meta("section21")
+    assert meta["id"] == "section21"
+    assert meta["title"] == "Azure"
+    assert meta["order"] == 20
+    assert "App Service" in meta["description"]
+    assert "isolated worker" in meta["description"]
+    assert "managed identity" in meta["description"]
+    assert can_write_section_json(meta)
+
+
+def test_section22_meta_is_known():
+    meta = resolve_meta("section22")
+    assert meta["id"] == "section22"
+    assert meta["title"] == ".NET Web API"
+    assert meta["order"] == 4
+    assert "Minimal APIs" in meta["description"]
+    assert "IExceptionHandler" in meta["description"]
+    assert "HybridCache" in meta["description"]
     assert can_write_section_json(meta)
 
 

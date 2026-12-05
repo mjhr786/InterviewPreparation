@@ -1,6 +1,6 @@
 {
   "id": "section5",
   "title": "SQL Server",
-  "order": 5,
+  "order": 6,
   "description": "Identity, SELECT order, constraints, joins, views, procedures, functions, triggers, transactions, indexes, execution plans, locking, window functions, and SQL interview differences."
 }

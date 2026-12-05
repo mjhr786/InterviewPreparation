@@ -1,6 +1,6 @@
 {
   "id": "section8",
   "title": "Angular",
-  "order": 8,
+  "order": 9,
   "description": "Standalone components, signals, zoneless change detection, RxJS, NgRx, routing, forms, HTTP interceptors, SSR and hydration, ControlValueAccessor, NgOptimizedImage, and Module Federation."
 }

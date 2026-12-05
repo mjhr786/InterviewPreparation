@@ -1,6 +1,6 @@
 {
   "id": "section2",
   "title": "ASP.NET Core",
-  "order": 2,
+  "order": 3,
   "description": ".NET Core, middleware, JWT, auth, Swagger, routing, repository/UoW, CORS, versioning, DI, async, HTTP verbs, hosting, Options, Minimal APIs, HttpClient, caching, and EF Core."
 }

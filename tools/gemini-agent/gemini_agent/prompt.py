@@ -113,6 +113,36 @@ def example_language_contract(section_id: str) -> str:
             "  about calling Git from .NET; the required example language is bash.\n"
             "- The CONTENT GUIDE csharp compilation rules apply to C# sections. For this section they yield to ```bash."
         )
+    if section_id == "section21":
+        return (
+            "- Prefer a real ```csharp example using Azure.Identity and the current Azure SDK.\n"
+            "  If an example would be fake, set tag `no-code` and still include a short ## Example in prose.\n"
+            "- This section is Azure for senior .NET fullstack. Use ```csharp fences. Azure SDK types\n"
+            "  (DefaultAzureCredential, ServiceBusClient, BlobServiceClient, SecretClient) are not in\n"
+            "  the check-code csproj: tag those fences ```csharp no-compile and add a BCL-only\n"
+            "  public class Program { public static void Main() } that still teaches the point when\n"
+            "  you can. Companion ```bicep, ```yaml (pipelines), and ```json fences are fine.\n"
+            "  The required example language is still csharp.\n"
+            "- Claims must match current Azure (Entra ID, isolated worker, Flex Consumption,\n"
+            "  Key Vault RBAC default, Azure Managed Redis). Do not teach the in-process Functions\n"
+            "  model as the default; support ends 10 November 2026."
+        )
+    if section_id == "section22":
+        return (
+            "- Prefer a real ```csharp example using ASP.NET Core Web API (controllers, Minimal APIs,\n"
+            "  middleware, JwtBearer, IExceptionHandler). If an example would be fake, set tag `no-code`\n"
+            "  and still include a short ## Example in prose.\n"
+            "- This section is .NET Web API for senior .NET fullstack. Use ```csharp fences.\n"
+            "  ASP.NET Core types (WebApplication, HttpContext, IExceptionHandler, HybridCache) are not in\n"
+            "  the check-code csproj: tag those fences ```csharp no-compile and add a BCL-only\n"
+            "  public class Program { public static void Main() } that still teaches the point when\n"
+            "  you can. Companion ```json (OpenAPI, appsettings) and ```yaml fences are fine.\n"
+            "  The required example language is still csharp.\n"
+            "- Claims must match current ASP.NET Core as of 2026 (.NET 10 LTS, .NET 11 STS from 10 November 2026,\n"
+            "  built-in OpenAPI, HybridCache, IExceptionHandler, AddValidation() for Minimal APIs,\n"
+            "  RFC 9457 Problem Details). Do not teach Swashbuckle as the default for new .NET 9+ apps\n"
+            "  or classic ASP.NET Web API 2 as the current stack."
+        )
     return (
         "- Prefer a real ```csharp example. If an example would be fake, set tag `no-code`\n"
         "  and still include a short ## Example in prose."

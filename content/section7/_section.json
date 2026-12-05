@@ -1,6 +1,6 @@
 {
   "id": "section7",
   "title": "Performance",
-  "order": 7,
+  "order": 16,
   "description": "Latency and throughput, profiling, GC and allocations, thread-pool starvation, ASP.NET Core throughput, HybridCache, EF Core and SQL query performance, container GC, resilience, observability, and production incidents."
 }

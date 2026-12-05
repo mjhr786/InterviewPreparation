@@ -180,6 +180,56 @@ def test_section20_envelope_asks_for_typescript_react_not_csharp_program():
     assert "Question 1:" in env
 
 
+def test_section21_envelope_asks_for_csharp_azure_sdk_not_in_process_default():
+    root = repo_root()
+    rules = prompt.writing_rules(prompt.load_content_guide(root))
+    persona = prompt.mentor_role(prompt.load_mentor_skill(root))
+    env = prompt.envelope(
+        section_title="Azure",
+        section_id="section21",
+        topic_title="Managed Identity and DefaultAzureCredential",
+        number=65,
+        title="What is a managed identity, how does it differ from a service principal with a secret, and when do you use system-assigned versus user-assigned?",
+        rules=rules,
+        persona=persona,
+        wrap=False,
+    )
+    assert "```csharp" in env
+    assert "This section is Azure" in env
+    assert "DefaultAzureCredential" in env
+    assert "isolated worker" in env
+    assert "no-compile" in env
+    assert "```bicep" in env
+    assert "This section is React" not in env
+    assert "Question 65:" in env
+
+
+def test_section22_envelope_asks_for_csharp_web_api_not_swagger_default():
+    root = repo_root()
+    rules = prompt.writing_rules(prompt.load_content_guide(root))
+    persona = prompt.mentor_role(prompt.load_mentor_skill(root))
+    env = prompt.envelope(
+        section_title=".NET Web API",
+        section_id="section22",
+        topic_title="Error Handling IExceptionHandler and Diagnostics",
+        number=137,
+        title="How do you handle exceptions globally in 2026, and why is IExceptionHandler the default over a catch-all middleware you wrote in 2018?",
+        rules=rules,
+        persona=persona,
+        wrap=False,
+    )
+    assert "```csharp" in env
+    assert "This section is .NET Web API" in env
+    assert "IExceptionHandler" in env
+    assert "no-compile" in env
+    assert "HybridCache" in env
+    assert "AddValidation" in env
+    assert "Swashbuckle" in env
+    assert "This section is Azure" not in env
+    assert "This section is React" not in env
+    assert "Question 137:" in env
+
+
 def test_section8_envelope_asks_for_typescript_not_csharp_program():
     root = repo_root()
     rules = prompt.writing_rules(prompt.load_content_guide(root))

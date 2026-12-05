@@ -1,6 +1,6 @@
 {
   "id": "section15",
   "title": "Docker and Containerization",
-  "order": 15,
+  "order": 19,
   "description": "Images versus containers, namespaces and cgroups, Dockerfiles, multi-stage builds, Compose, networking, volumes, security, .NET container images, BuildKit, Glassdoor company prompts, and when Docker is overkill."
 }

@@ -631,6 +631,84 @@ SECTION20_SLUGS = [
     "anti-patterns-migration-and-senior-judgment",
 ]
 
+SECTION21_SLUGS = [
+    "azure-fundamentals-and-the-resource-model",
+    "compute-choices-for-net-workloads",
+    "azure-app-service-in-depth",
+    "azure-functions-and-the-isolated-worker",
+    "durable-functions-and-serverless-workflows",
+    "azure-container-apps",
+    "aks-for-net-teams",
+    "microsoft-entra-id-and-app-registrations",
+    "managed-identity-and-defaultazurecredential",
+    "key-vault-and-app-configuration",
+    "virtual-networks-private-endpoints-and-dns",
+    "load-balancing-front-door-and-api-management",
+    "blob-storage-queues-files-and-sas",
+    "azure-sql-database-managed-instance-and-hyperscale",
+    "cosmos-db-partitioning-consistency-and-rus",
+    "redis-caching-and-azure-managed-redis",
+    "azure-service-bus",
+    "event-grid-event-hubs-and-storage-queues",
+    "the-azure-sdk-for-net",
+    "application-insights-opentelemetry-and-kql",
+    "azure-devops-yaml-pipelines",
+    "github-actions-and-workload-identity-federation",
+    "bicep-arm-and-terraform",
+    "rbac-policy-pim-and-defender",
+    "high-availability-disaster-recovery-and-multi-region",
+    "cost-finops-and-the-well-architected-framework",
+    "signalr-static-web-apps-and-fullstack-hosting",
+    "hybrid-connectivity-logic-apps-and-integration",
+    "production-incidents-and-troubleshooting",
+    "architecture-design-on-azure",
+    "glassdoor-company-prompts",
+    "reddit-and-senior-tech-screens",
+    "live-coding-and-sdk-drills",
+    "retirements-2026-changes-and-staying-current",
+    "landing-zones-governance-and-platform-engineering",
+    "anti-patterns-migration-and-senior-judgment",
+]
+
+SECTION22_SLUGS = [
+    "rest-http-and-resource-design",
+    "asp-net-core-hosting-and-kestrel",
+    "middleware-pipeline-and-order",
+    "controllers-versus-minimal-apis",
+    "routing-constraints-and-endpoint-metadata",
+    "model-binding-validation-and-problem-details",
+    "http-verbs-status-codes-and-content-negotiation",
+    "pagination-filtering-sorting-and-search",
+    "api-versioning-and-contract-evolution",
+    "openapi-documentation-and-client-generation",
+    "filters-endpoint-filters-and-cross-cutting-concerns",
+    "dependency-injection-lifetimes-and-captive-dependencies",
+    "configuration-options-and-secrets",
+    "authentication-jwt-cookies-and-identity",
+    "authorization-roles-policies-and-resource-based-access",
+    "cors-csrf-and-browser-security",
+    "https-headers-rate-limiting-and-request-limits",
+    "error-handling-iexceptionhandler-and-diagnostics",
+    "logging-health-checks-and-opentelemetry",
+    "caching-memory-distributed-output-and-hybridcache",
+    "httpclient-resilience-and-downstream-calls",
+    "background-work-channels-and-hosted-services",
+    "ef-core-in-web-apis",
+    "file-uploads-streaming-and-large-payloads",
+    "grpc-signalr-and-server-sent-events",
+    "testing-web-apis",
+    "performance-thread-pool-and-native-aot",
+    "api-gateways-yarp-bff-and-multi-tenant-apis",
+    "architecture-dtos-vertical-slices-and-boundaries",
+    "security-hardening-and-owasp-for-apis",
+    "glassdoor-company-prompts",
+    "reddit-and-senior-tech-screens",
+    "live-coding-and-debugging-drills",
+    "net-10-and-11-changes-and-staying-current",
+    "production-deployment-zero-downtime-and-whiteboards",
+    "anti-patterns-migration-and-senior-judgment",
+]
+
 
 SECTION3_SLUGS = [
     "mvc-introduction",
@@ -1971,4 +2049,73 @@ def test_section20_counts_headings_and_topics():
     assert by_n[304].topic_id == "anti-patterns-migration-and-senior-judgment"
     assert by_n[304].title == (
         "What questions would you ask as the candidate in a senior React plus .NET fullstack interview?"
+    )
+
+
+def test_section21_counts_headings_and_topics():
+    parsed = parse_docs(_docs("section21.md"), "section21")
+    assert parsed.warnings == []
+    assert len(parsed.topics) == 36
+    assert len(parsed.questions) == 304
+    assert [t[0] for t in parsed.topics] == SECTION21_SLUGS
+    by_n = {q.number: q for q in parsed.questions}
+    assert by_n[1].id == "s21-q001"
+    assert by_n[1].topic_id == "azure-fundamentals-and-the-resource-model"
+    assert by_n[1].title == (
+        "What is Microsoft Azure, and what problem does it solve for a .NET team that used to run IIS and SQL Server on-premises?"
+    )
+    assert by_n[9].topic_id == "compute-choices-for-net-workloads"
+    assert by_n[17].topic_id == "azure-app-service-in-depth"
+    assert by_n[25].topic_id == "azure-functions-and-the-isolated-worker"
+    assert by_n[28].title == (
+        "What is the isolated worker model, and what happens to .NET in-process function apps on November 10, 2026?"
+    )
+    assert by_n[65].topic_id == "managed-identity-and-defaultazurecredential"
+    assert by_n[129].topic_id == "azure-service-bus"
+    assert by_n[241].topic_id == "glassdoor-company-prompts"
+    assert by_n[241].title == (
+        "Capgemini Senior .NET plus Azure: what is whitelisting, and what can be whitelisted in Azure?"
+    )
+    assert by_n[257].topic_id == "live-coding-and-sdk-drills"
+    assert by_n[277].title == (
+        "What is .NET Aspire, and how does it help a team run Redis, Service Bus, and App Insights locally and provision the Azure equivalents?"
+    )
+    assert by_n[304].topic_id == "anti-patterns-migration-and-senior-judgment"
+    assert by_n[304].title == (
+        "What questions would you ask as the candidate in a senior Azure plus .NET fullstack interview?"
+    )
+
+
+def test_section22_counts_headings_and_topics():
+    parsed = parse_docs(_docs("section22.md"), "section22")
+    assert parsed.warnings == []
+    assert len(parsed.topics) == 36
+    assert len(parsed.questions) == 304
+    assert [t[0] for t in parsed.topics] == SECTION22_SLUGS
+    by_n = {q.number: q for q in parsed.questions}
+    assert by_n[1].id == "s22-q001"
+    assert by_n[1].topic_id == "rest-http-and-resource-design"
+    assert by_n[1].title == (
+        "What is REST, and how is a REST API different from any HTTP Web API you can generate from an ASP.NET Core template?"
+    )
+    assert by_n[9].topic_id == "asp-net-core-hosting-and-kestrel"
+    assert by_n[17].topic_id == "middleware-pipeline-and-order"
+    assert by_n[25].topic_id == "controllers-versus-minimal-apis"
+    assert by_n[30].title == (
+        "What did .NET 10 add for Minimal API validation, and how does AddValidation change the old custom-filter answer?"
+    )
+    assert by_n[89].topic_id == "dependency-injection-lifetimes-and-captive-dependencies"
+    assert by_n[137].topic_id == "error-handling-iexceptionhandler-and-diagnostics"
+    assert by_n[241].topic_id == "glassdoor-company-prompts"
+    assert by_n[241].title == (
+        "Capgemini Senior .NET: what is dependency injection, and how does it show up in a Web API Program.cs?"
+    )
+    assert by_n[257].topic_id == "live-coding-and-debugging-drills"
+    assert by_n[269].topic_id == "net-10-and-11-changes-and-staying-current"
+    assert by_n[273].title == (
+        "Why is Microsoft.AspNetCore.OpenApi the built-in document generator from .NET 9, and why is Swashbuckle a stale default in a 2026 interview?"
+    )
+    assert by_n[304].topic_id == "anti-patterns-migration-and-senior-judgment"
+    assert by_n[304].title == (
+        "What questions would you ask as the candidate in a senior .NET Web API plus fullstack interview?"
     )

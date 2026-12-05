@@ -1,6 +1,6 @@
 {
   "id": "section11",
   "title": "Entity Framework",
-  "order": 11,
+  "order": 7,
   "description": "EF Core versus EF6, DbContext lifetime, change tracking, loading strategies, LINQ translation, migrations, concurrency, interceptors, testing, and production EF interview scenarios."
 }

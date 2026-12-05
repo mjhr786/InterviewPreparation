@@ -1,0 +1,6 @@
+{
+  "id": "section21",
+  "title": "Azure",
+  "order": 20,
+  "description": "Azure for senior .NET fullstack interviews: App Service, Functions isolated worker, Container Apps, AKS, Entra ID and managed identity, Key Vault, private networking, Service Bus, Cosmos DB, Azure SQL, App Insights, Bicep, YAML pipelines, Well-Architected, Glassdoor prompts, and 2026 retirements."
+}
